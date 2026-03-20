@@ -37,77 +37,33 @@ interface Competitor {
 }
 
 const competitors: Competitor[] = [
-  {
-    id: 1,
-    handle: "@socialstudio_mx",
-    platform: "Instagram",
-    followers: "128,400",
-    followersRaw: 128400,
-    avgEngagement: "3.8%",
-    postsPerWeek: 5,
-    lastPost: "2 days ago",
-    trend: "up",
-    trendValue: "+1,200/wk",
-  },
-  {
-    id: 2,
-    handle: "@digitalwave_agency",
-    platform: "Instagram",
-    followers: "87,200",
-    followersRaw: 87200,
-    avgEngagement: "5.1%",
-    postsPerWeek: 7,
-    lastPost: "1 day ago",
-    trend: "up",
-    trendValue: "+840/wk",
-  },
-  {
-    id: 3,
-    handle: "@brandcraft_co",
-    platform: "LinkedIn",
-    followers: "42,100",
-    followersRaw: 42100,
-    avgEngagement: "2.3%",
-    postsPerWeek: 3,
-    lastPost: "3 days ago",
-    trend: "flat",
-    trendValue: "~0/wk",
-  },
-  {
-    id: 4,
-    handle: "@viralcontent_mx",
-    platform: "TikTok",
-    followers: "215,000",
-    followersRaw: 215000,
-    avgEngagement: "7.4%",
-    postsPerWeek: 14,
-    lastPost: "Today",
-    trend: "down",
-    trendValue: "-320/wk",
-  },
+  { id: 1, handle: "@socialstudio_mx", platform: "Instagram", followers: "128,400", followersRaw: 128400, avgEngagement: "3.8%", postsPerWeek: 5, lastPost: "hace 2 días", trend: "up", trendValue: "+1.200/sem" },
+  { id: 2, handle: "@digitalwave_agency", platform: "Instagram", followers: "87,200", followersRaw: 87200, avgEngagement: "5.1%", postsPerWeek: 7, lastPost: "hace 1 día", trend: "up", trendValue: "+840/sem" },
+  { id: 3, handle: "@brandcraft_co", platform: "LinkedIn", followers: "42,100", followersRaw: 42100, avgEngagement: "2.3%", postsPerWeek: 3, lastPost: "hace 3 días", trend: "flat", trendValue: "~0/sem" },
+  { id: 4, handle: "@viralcontent_mx", platform: "TikTok", followers: "215,000", followersRaw: 215000, avgEngagement: "7.4%", postsPerWeek: 14, lastPost: "Hoy", trend: "down", trendValue: "-320/sem" },
 ];
 
-const platformColors: Record<Platform, string> = {
-  Instagram: "bg-pink-500/20 text-pink-300",
-  TikTok: "bg-gray-300/20 text-gray-200",
-  LinkedIn: "bg-blue-500/20 text-blue-300",
-  YouTube: "bg-red-500/20 text-red-300",
+const platformBadge: Record<Platform, string> = {
+  Instagram: "bg-pink-50 text-pink-700 border border-pink-200",
+  TikTok: "bg-gray-100 text-gray-700 border border-gray-200",
+  LinkedIn: "bg-blue-50 text-blue-700 border border-blue-200",
+  YouTube: "bg-red-50 text-red-700 border border-red-200",
 };
 
 function TrendIcon({ trend }: { trend: Trend }) {
-  if (trend === "up") return <TrendingUp className="w-4 h-4 text-green-400" />;
-  if (trend === "down") return <TrendingDown className="w-4 h-4 text-red-400" />;
+  if (trend === "up") return <TrendingUp className="w-4 h-4 text-green-600" />;
+  if (trend === "down") return <TrendingDown className="w-4 h-4 text-red-500" />;
   return <Minus className="w-4 h-4 text-gray-400" />;
 }
 
 function TrendBadge({ trend, value }: { trend: Trend; value: string }) {
   const colors = {
-    up: "text-green-400 bg-green-400/10",
-    down: "text-red-400 bg-red-400/10",
-    flat: "text-gray-400 bg-gray-400/10",
+    up: "text-green-700 bg-green-50 border border-green-200",
+    down: "text-red-600 bg-red-50 border border-red-200",
+    flat: "text-gray-500 bg-gray-100 border border-gray-200",
   };
   return (
-    <span className={`flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium ${colors[trend]}`}>
+    <span className={`flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium ${colors[trend]}`} style={{ fontFamily: "Arial, sans-serif" }}>
       <TrendIcon trend={trend} />
       {value}
     </span>
@@ -122,9 +78,7 @@ export default function CompetitorsPage() {
   const sorted = [...competitors].sort((a, b) => {
     if (sortBy === "followersRaw") return b.followersRaw - a.followersRaw;
     if (sortBy === "postsPerWeek") return b.postsPerWeek - a.postsPerWeek;
-    if (sortBy === "avgEngagement") {
-      return parseFloat(b.avgEngagement) - parseFloat(a.avgEngagement);
-    }
+    if (sortBy === "avgEngagement") return parseFloat(b.avgEngagement) - parseFloat(a.avgEngagement);
     return 0;
   });
 
@@ -133,107 +87,97 @@ export default function CompetitorsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">Competitor Tracker</h1>
-          <p className="text-gray-400 mt-1">Monitor competitor activity and benchmark performance.</p>
+          <h1 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "Arial, sans-serif" }}>Competitor Tracker</h1>
+          <p className="text-gray-500 mt-1 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>Monitoriza la actividad de la competencia y compara resultados.</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium px-3 h-8 transition-colors">
+          <DialogTrigger className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md text-white text-sm font-medium px-4 h-9 transition-colors" style={{ backgroundColor: "#1E3A8A", fontFamily: "Arial, sans-serif" }}>
             <Plus className="w-4 h-4" />
-            Add Competitor
+            Añadir competidor
           </DialogTrigger>
-          <DialogContent className="bg-gray-900 border-gray-800 text-white max-w-md">
+          <DialogContent className="bg-white border-gray-200 max-w-md">
             <DialogHeader>
-              <DialogTitle className="text-white text-lg">Add Competitor</DialogTitle>
+              <DialogTitle className="text-gray-900 text-lg" style={{ fontFamily: "Arial, sans-serif" }}>Añadir competidor</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-2">
               <div>
-                <label className="text-gray-400 text-sm mb-1.5 block">Handle / Channel</label>
+                <label className="text-gray-600 text-sm mb-1.5 block" style={{ fontFamily: "Arial, sans-serif" }}>Handle / Canal</label>
                 <Input
-                  placeholder="@handle or channel name"
-                  className="bg-gray-800 border-gray-700 text-white placeholder:text-gray-500"
+                  placeholder="@handle o nombre del canal"
+                  className="bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-400"
                   value={newComp.handle}
                   onChange={(e) => setNewComp({ ...newComp, handle: e.target.value })}
                 />
               </div>
               <div>
-                <label className="text-gray-400 text-sm mb-1.5 block">Platform</label>
-                <Select defaultValue="" onValueChange={(v) => { if (v) setNewComp({ ...newComp, platform: v as string }); }}>
-                  <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
-                    <SelectValue placeholder="Select platform" />
+                <label className="text-gray-600 text-sm mb-1.5 block" style={{ fontFamily: "Arial, sans-serif" }}>Plataforma</label>
+                <Select defaultValue="" onValueChange={(v) => { if (v) setNewComp({ ...newComp, platform: v }); }}>
+                  <SelectTrigger className="bg-gray-50 border-gray-200 text-gray-900">
+                    <SelectValue placeholder="Seleccionar" />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-800 border-gray-700">
-                    <SelectItem value="Instagram" className="text-white hover:bg-gray-700">Instagram</SelectItem>
-                    <SelectItem value="TikTok" className="text-white hover:bg-gray-700">TikTok</SelectItem>
-                    <SelectItem value="LinkedIn" className="text-white hover:bg-gray-700">LinkedIn</SelectItem>
-                    <SelectItem value="YouTube" className="text-white hover:bg-gray-700">YouTube</SelectItem>
+                  <SelectContent className="bg-white border-gray-200">
+                    {["Instagram", "TikTok", "LinkedIn", "YouTube"].map((p) => (
+                      <SelectItem key={p} value={p} className="text-gray-800">{p}</SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" className="border-gray-700 text-gray-300 hover:bg-gray-800" onClick={() => setOpen(false)}>
-                Cancel
-              </Button>
-              <Button className="bg-blue-500 hover:bg-blue-600 text-white" onClick={() => setOpen(false)}>
-                Add Competitor
-              </Button>
+              <Button variant="outline" className="border-gray-200 text-gray-600" onClick={() => setOpen(false)}>Cancelar</Button>
+              <Button className="text-white" style={{ backgroundColor: "#1E3A8A" }} onClick={() => setOpen(false)}>Añadir</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
       </div>
 
-      {/* Competitor Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      {/* Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {competitors.map((comp) => (
-          <div key={comp.id} className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-gray-700 transition-colors">
+          <div key={comp.id} className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow">
             <div className="flex items-start justify-between mb-3">
               <div>
-                <p className="text-white font-semibold text-sm">{comp.handle}</p>
-                <span className={`inline-block text-xs px-2 py-0.5 rounded-full mt-1.5 font-medium ${platformColors[comp.platform]}`}>
+                <p className="text-gray-900 font-semibold text-sm" style={{ fontFamily: "Arial, sans-serif" }}>{comp.handle}</p>
+                <span className={`inline-block text-xs px-2 py-0.5 rounded-full mt-1.5 font-medium ${platformBadge[comp.platform]}`} style={{ fontFamily: "Arial, sans-serif" }}>
                   {comp.platform}
                 </span>
               </div>
               <TrendBadge trend={comp.trend} value={comp.trendValue} />
             </div>
             <div className="space-y-2 mt-4">
-              <div className="flex justify-between items-center">
-                <span className="text-gray-500 text-xs">Followers</span>
-                <span className="text-gray-200 text-sm font-medium">{comp.followers}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-500 text-xs">Avg Engagement</span>
-                <span className="text-gray-200 text-sm font-medium">{comp.avgEngagement}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-500 text-xs">Posts/week</span>
-                <span className="text-gray-200 text-sm font-medium">{comp.postsPerWeek}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-gray-500 text-xs">Last post</span>
-                <span className="text-gray-500 text-xs">{comp.lastPost}</span>
-              </div>
+              {[
+                { label: "Seguidores", value: comp.followers },
+                { label: "Engagement medio", value: comp.avgEngagement },
+                { label: "Posts/semana", value: String(comp.postsPerWeek) },
+                { label: "Último post", value: comp.lastPost },
+              ].map(({ label, value }) => (
+                <div key={label} className="flex justify-between items-center">
+                  <span className="text-gray-400 text-xs" style={{ fontFamily: "Arial, sans-serif" }}>{label}</span>
+                  <span className="text-gray-700 text-sm font-medium" style={{ fontFamily: "Arial, sans-serif" }}>{value}</span>
+                </div>
+              ))}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Sortable Table */}
-      <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-800 flex items-center justify-between">
+      {/* Table */}
+      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
           <div>
-            <h2 className="text-white font-semibold text-lg">Competitor Overview</h2>
-            <p className="text-gray-500 text-sm mt-0.5">Full comparison table</p>
+            <h2 className="text-gray-900 font-semibold text-base" style={{ fontFamily: "Arial, sans-serif" }}>Comparativa completa</h2>
+            <p className="text-gray-400 text-sm mt-0.5" style={{ fontFamily: "Arial, sans-serif" }}>Tabla ordenable</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-gray-500 text-sm">Sort by:</span>
+            <span className="text-gray-400 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>Ordenar por:</span>
             <Select value={String(sortBy)} defaultValue="followersRaw" onValueChange={(v) => { if (v) setSortBy(v as keyof Competitor); }}>
-              <SelectTrigger className="w-40 bg-gray-800 border-gray-700 text-white h-8 text-sm">
+              <SelectTrigger className="w-40 bg-white border-gray-200 text-gray-800 h-8 text-sm">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-gray-800 border-gray-700">
-                <SelectItem value="followersRaw" className="text-white hover:bg-gray-700">Followers</SelectItem>
-                <SelectItem value="avgEngagement" className="text-white hover:bg-gray-700">Engagement</SelectItem>
-                <SelectItem value="postsPerWeek" className="text-white hover:bg-gray-700">Posts/Week</SelectItem>
+              <SelectContent className="bg-white border-gray-200">
+                <SelectItem value="followersRaw" className="text-gray-800">Seguidores</SelectItem>
+                <SelectItem value="avgEngagement" className="text-gray-800">Engagement</SelectItem>
+                <SelectItem value="postsPerWeek" className="text-gray-800">Posts/Semana</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -241,38 +185,32 @@ export default function CompetitorsPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="text-left text-xs text-gray-500 uppercase tracking-wide border-b border-gray-800">
-                <th className="px-6 py-3 font-medium">Handle</th>
-                <th className="px-6 py-3 font-medium">Platform</th>
-                <th className="px-6 py-3 font-medium text-right">Followers</th>
-                <th className="px-6 py-3 font-medium text-right">Eng. Rate</th>
-                <th className="px-6 py-3 font-medium text-right">Posts/Week</th>
-                <th className="px-6 py-3 font-medium text-right">Last Post</th>
-                <th className="px-6 py-3 font-medium text-right">Trend</th>
+              <tr className="text-left text-xs text-gray-400 uppercase tracking-wide border-b border-gray-100 bg-gray-50">
+                {["Handle", "Plataforma", "Seguidores", "Engagement", "Posts/Sem.", "Último post", "Tendencia"].map((h, i) => (
+                  <th key={h} className={`px-6 py-3 font-medium ${i > 1 ? "text-right" : ""}`} style={{ fontFamily: "Arial, sans-serif" }}>{h}</th>
+                ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800">
+            <tbody className="divide-y divide-gray-100">
               {sorted.map((comp) => (
-                <tr key={comp.id} className="hover:bg-gray-800/50 transition-colors">
+                <tr key={comp.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-6 py-4">
-                    <span className="text-gray-200 text-sm font-medium">{comp.handle}</span>
+                    <span className="text-gray-800 text-sm font-medium" style={{ fontFamily: "Arial, sans-serif" }}>{comp.handle}</span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className={`text-xs px-2 py-1 rounded-full font-medium ${platformColors[comp.platform]}`}>
-                      {comp.platform}
-                    </span>
+                    <span className={`text-xs px-2 py-1 rounded-full font-medium ${platformBadge[comp.platform]}`}>{comp.platform}</span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className="text-gray-200 text-sm font-medium">{comp.followers}</span>
+                    <span className="text-gray-800 text-sm font-medium" style={{ fontFamily: "Arial, sans-serif" }}>{comp.followers}</span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className="text-green-400 text-sm font-medium">{comp.avgEngagement}</span>
+                    <span className="text-green-700 text-sm font-medium" style={{ fontFamily: "Arial, sans-serif" }}>{comp.avgEngagement}</span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className="text-gray-200 text-sm">{comp.postsPerWeek}</span>
+                    <span className="text-gray-700 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>{comp.postsPerWeek}</span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className="text-gray-500 text-sm">{comp.lastPost}</span>
+                    <span className="text-gray-400 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>{comp.lastPost}</span>
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex justify-end">

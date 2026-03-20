@@ -22,13 +22,13 @@ import {
 } from "@/components/ui/select";
 
 const weeklyPerformance = [
-  { day: "Mon", impressions: 4200 },
-  { day: "Tue", impressions: 6800 },
-  { day: "Wed", impressions: 5100 },
-  { day: "Thu", impressions: 9200 },
-  { day: "Fri", impressions: 7400 },
-  { day: "Sat", impressions: 11800 },
-  { day: "Sun", impressions: 8600 },
+  { day: "Lun", impressions: 4200 },
+  { day: "Mar", impressions: 6800 },
+  { day: "Mié", impressions: 5100 },
+  { day: "Jue", impressions: 9200 },
+  { day: "Vie", impressions: 7400 },
+  { day: "Sáb", impressions: 11800 },
+  { day: "Dom", impressions: 8600 },
 ];
 
 const followerGrowth = [
@@ -45,71 +45,36 @@ const followerGrowth = [
 ];
 
 const topPosts = [
-  {
-    post: "How we grew 0 to 50K followers in 6 months",
-    platform: "Instagram",
-    impressions: "24,500",
-    engagement: "6.2%",
-    date: "Mar 15, 2026",
-  },
-  {
-    post: "5 tools every social media manager needs",
-    platform: "Instagram",
-    impressions: "18,200",
-    engagement: "5.8%",
-    date: "Mar 12, 2026",
-  },
-  {
-    post: "Marketing trends you can not ignore in 2026",
-    platform: "LinkedIn",
-    impressions: "15,700",
-    engagement: "4.9%",
-    date: "Mar 10, 2026",
-  },
-  {
-    post: "Behind the scenes of our creative process",
-    platform: "Instagram",
-    impressions: "12,400",
-    engagement: "4.3%",
-    date: "Mar 8, 2026",
-  },
-  {
-    post: "Client case study — 2x engagement in 90 days",
-    platform: "Instagram",
-    impressions: "10,100",
-    engagement: "3.9%",
-    date: "Mar 5, 2026",
-  },
+  { post: "Cómo crecimos de 0 a 50K seguidores en 6 meses", platform: "LinkedIn", impressions: "24,500", engagement: "6.2%", date: "Mar 15, 2026" },
+  { post: "5 herramientas que todo social media manager necesita", platform: "LinkedIn", impressions: "18,200", engagement: "5.8%", date: "Mar 12, 2026" },
+  { post: "Tendencias de marketing que no puedes ignorar en 2026", platform: "LinkedIn", impressions: "15,700", engagement: "4.9%", date: "Mar 10, 2026" },
+  { post: "Behind the scenes de nuestro proceso creativo", platform: "LinkedIn", impressions: "12,400", engagement: "4.3%", date: "Mar 8, 2026" },
+  { post: "Caso de cliente — 2x engagement en 90 días", platform: "LinkedIn", impressions: "10,100", engagement: "3.9%", date: "Mar 5, 2026" },
 ];
 
 const stats = [
-  { label: "Total Impressions", value: "284,100", change: "+18.4%", up: true },
-  { label: "Engagement Rate", value: "4.7%", change: "+0.8%", up: true },
-  { label: "Follower Growth", value: "+4,212", change: "+11.2%", up: true },
-  { label: "Reach", value: "201,800", change: "-2.1%", up: false },
+  { label: "Total Impresiones", value: "284,100", change: "+18.4%", up: true },
+  { label: "Tasa de Engagement", value: "4.7%", change: "+0.8%", up: true },
+  { label: "Crecimiento Seguidores", value: "+4,212", change: "+11.2%", up: true },
+  { label: "Alcance Total", value: "201,800", change: "-2.1%", up: false },
 ];
 
-const platformColors: Record<string, string> = {
-  Instagram: "bg-pink-500/20 text-pink-300",
-  LinkedIn: "bg-blue-500/20 text-blue-300",
-  TikTok: "bg-white/10 text-white",
-  YouTube: "bg-red-500/20 text-red-300",
+const platformBadge: Record<string, string> = {
+  LinkedIn: "bg-blue-50 text-blue-700 border border-blue-200",
 };
 
 interface TooltipProps {
   active?: boolean;
-  payload?: Array<{ value: number; name: string }>;
+  payload?: Array<{ value: number }>;
   label?: string;
 }
 
 function CustomTooltip({ active, payload, label }: TooltipProps) {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 shadow-xl">
-        <p className="text-gray-400 text-xs mb-1">{label}</p>
-        <p className="text-white text-sm font-semibold">
-          {payload[0].value.toLocaleString()}
-        </p>
+      <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 shadow-md">
+        <p className="text-gray-500 text-xs mb-1">{label}</p>
+        <p className="text-gray-900 text-sm font-semibold">{payload[0].value.toLocaleString()}</p>
       </div>
     );
   }
@@ -124,116 +89,107 @@ export default function AnalyticsPage() {
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white">Analytics</h1>
-          <p className="text-gray-400 mt-1 flex items-center gap-1.5">
-            Data powered by Metricool
+          <h1 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "Arial, sans-serif" }}>Analytics</h1>
+          <p className="text-gray-500 mt-1 text-sm flex items-center gap-1.5" style={{ fontFamily: "Arial, sans-serif" }}>
+            Datos de Metricool
             <ExternalLink className="w-3.5 h-3.5" />
           </p>
         </div>
         <Select value={dateRange} onValueChange={(v) => v && setDateRange(v)}>
-          <SelectTrigger className="w-44 bg-gray-900 border-gray-800 text-white">
+          <SelectTrigger className="w-44 bg-white border-gray-200 text-gray-800">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="bg-gray-800 border-gray-700">
-            <SelectItem value="7" className="text-white hover:bg-gray-700">Last 7 days</SelectItem>
-            <SelectItem value="30" className="text-white hover:bg-gray-700">Last 30 days</SelectItem>
-            <SelectItem value="90" className="text-white hover:bg-gray-700">Last 90 days</SelectItem>
+          <SelectContent className="bg-white border-gray-200">
+            <SelectItem value="7" className="text-gray-800">Últimos 7 días</SelectItem>
+            <SelectItem value="30" className="text-gray-800">Últimos 30 días</SelectItem>
+            <SelectItem value="90" className="text-gray-800">Últimos 90 días</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+          <div key={stat.label} className="bg-white border border-gray-200 rounded-lg p-5">
             <div className="flex items-start justify-between mb-3">
-              <p className="text-gray-400 text-sm">{stat.label}</p>
-              <span className={`flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${stat.up ? "text-green-400 bg-green-400/10" : "text-red-400 bg-red-400/10"}`}>
+              <p className="text-gray-500 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>{stat.label}</p>
+              <span className={`flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${stat.up ? "text-green-700 bg-green-50 border border-green-200" : "text-red-600 bg-red-50 border border-red-200"}`}>
                 {stat.up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                 {stat.change}
               </span>
             </div>
-            <p className="text-2xl font-bold text-white">{stat.value}</p>
+            <p className="text-2xl font-bold text-gray-900" style={{ fontFamily: "Arial, sans-serif" }}>{stat.value}</p>
           </div>
         ))}
       </div>
 
       {/* Charts */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        {/* Bar Chart */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-          <h2 className="text-white font-semibold text-lg mb-1">Weekly Post Performance</h2>
-          <p className="text-gray-500 text-sm mb-5">Impressions per day — last 7 days</p>
+        <div className="bg-white border border-gray-200 rounded-lg p-6">
+          <h2 className="text-gray-900 font-semibold text-base mb-1" style={{ fontFamily: "Arial, sans-serif" }}>Rendimiento semanal</h2>
+          <p className="text-gray-400 text-sm mb-5" style={{ fontFamily: "Arial, sans-serif" }}>Impresiones por día — últimos 7 días</p>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={weeklyPerformance} barSize={32}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" vertical={false} />
-              <XAxis dataKey="day" tick={{ fill: "#6b7280", fontSize: 12 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: "#6b7280", fontSize: 12 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
-              <Bar dataKey="impressions" fill="#3b82f6" radius={[6, 6, 0, 0]} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
+              <XAxis dataKey="day" tick={{ fill: "#9CA3AF", fontSize: 12, fontFamily: "Arial" }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: "#9CA3AF", fontSize: 12, fontFamily: "Arial" }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(0,0,0,0.03)" }} />
+              <Bar dataKey="impressions" fill="#1E3A8A" radius={[5, 5, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        {/* Line Chart */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-          <h2 className="text-white font-semibold text-lg mb-1">Follower Growth</h2>
-          <p className="text-gray-500 text-sm mb-5">Total followers — March 2026</p>
+        <div className="bg-white border border-gray-200 rounded-lg p-6">
+          <h2 className="text-gray-900 font-semibold text-base mb-1" style={{ fontFamily: "Arial, sans-serif" }}>Crecimiento de seguidores</h2>
+          <p className="text-gray-400 text-sm mb-5" style={{ fontFamily: "Arial, sans-serif" }}>Total seguidores — Marzo 2026</p>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={followerGrowth}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" vertical={false} />
-              <XAxis dataKey="date" tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} interval={2} />
-              <YAxis tick={{ fill: "#6b7280", fontSize: 12 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} domain={["auto", "auto"]} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
+              <XAxis dataKey="date" tick={{ fill: "#9CA3AF", fontSize: 11, fontFamily: "Arial" }} axisLine={false} tickLine={false} interval={2} />
+              <YAxis tick={{ fill: "#9CA3AF", fontSize: 12, fontFamily: "Arial" }} axisLine={false} tickLine={false} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} domain={["auto", "auto"]} />
               <Tooltip content={<CustomTooltip />} />
-              <Line
-                type="monotone"
-                dataKey="followers"
-                stroke="#3b82f6"
-                strokeWidth={2.5}
-                dot={false}
-                activeDot={{ r: 5, fill: "#3b82f6", stroke: "#1e3a5f", strokeWidth: 2 }}
-              />
+              <Line type="monotone" dataKey="followers" stroke="#1E3A8A" strokeWidth={2.5} dot={false} activeDot={{ r: 5, fill: "#1E3A8A", stroke: "#DBEAFE", strokeWidth: 2 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       {/* Top Posts Table */}
-      <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-800">
-          <h2 className="text-white font-semibold text-lg">Top Performing Posts</h2>
-          <p className="text-gray-500 text-sm mt-0.5">Based on impressions and engagement</p>
+      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-200">
+          <h2 className="text-gray-900 font-semibold text-base" style={{ fontFamily: "Arial, sans-serif" }}>Posts con mejor rendimiento</h2>
+          <p className="text-gray-400 text-sm mt-0.5" style={{ fontFamily: "Arial, sans-serif" }}>Por impresiones y engagement</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="text-left text-xs text-gray-500 uppercase tracking-wide border-b border-gray-800">
-                <th className="px-6 py-3 font-medium">Post</th>
-                <th className="px-6 py-3 font-medium">Platform</th>
-                <th className="px-6 py-3 font-medium text-right">Impressions</th>
-                <th className="px-6 py-3 font-medium text-right">Engagement</th>
-                <th className="px-6 py-3 font-medium text-right">Date</th>
+              <tr className="text-left text-xs text-gray-400 uppercase tracking-wide border-b border-gray-100 bg-gray-50">
+                <th className="px-6 py-3 font-medium" style={{ fontFamily: "Arial, sans-serif" }}>Post</th>
+                <th className="px-6 py-3 font-medium" style={{ fontFamily: "Arial, sans-serif" }}>Plataforma</th>
+                <th className="px-6 py-3 font-medium text-right" style={{ fontFamily: "Arial, sans-serif" }}>Impresiones</th>
+                <th className="px-6 py-3 font-medium text-right" style={{ fontFamily: "Arial, sans-serif" }}>Engagement</th>
+                <th className="px-6 py-3 font-medium text-right" style={{ fontFamily: "Arial, sans-serif" }}>Fecha</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800">
+            <tbody className="divide-y divide-gray-100">
               {topPosts.map((post, i) => (
-                <tr key={i} className="hover:bg-gray-800/50 transition-colors">
+                <tr key={i} className="hover:bg-gray-50 transition-colors">
                   <td className="px-6 py-4">
-                    <p className="text-gray-200 text-sm font-medium max-w-xs truncate">{post.post}</p>
+                    <p className="text-gray-800 text-sm font-medium max-w-xs truncate" style={{ fontFamily: "Arial, sans-serif" }}>{post.post}</p>
                   </td>
                   <td className="px-6 py-4">
-                    <span className={`text-xs px-2 py-1 rounded-full font-medium ${platformColors[post.platform]}`}>
+                    <span className={`text-xs px-2 py-1 rounded-full font-medium ${platformBadge[post.platform] || "bg-gray-100 text-gray-600"}`}>
                       {post.platform}
                     </span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className="text-gray-200 text-sm font-medium">{post.impressions}</span>
+                    <span className="text-gray-800 text-sm font-medium" style={{ fontFamily: "Arial, sans-serif" }}>{post.impressions}</span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className="text-green-400 text-sm font-medium">{post.engagement}</span>
+                    <span className="text-green-700 text-sm font-medium" style={{ fontFamily: "Arial, sans-serif" }}>{post.engagement}</span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className="text-gray-500 text-sm">{post.date}</span>
+                    <span className="text-gray-400 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>{post.date}</span>
                   </td>
                 </tr>
               ))}

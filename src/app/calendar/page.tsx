@@ -26,11 +26,11 @@ interface CalendarEvent {
   title: string;
 }
 
-const platformColors: Record<Platform, string> = {
-  Instagram: "bg-pink-500/80 text-white",
-  YouTube: "bg-red-500/80 text-white",
-  LinkedIn: "bg-blue-500/80 text-white",
-  TikTok: "bg-gray-200/90 text-gray-900",
+const platformChipColors: Record<Platform, string> = {
+  Instagram: "bg-pink-100 text-pink-700",
+  YouTube: "bg-red-100 text-red-700",
+  LinkedIn: "bg-blue-100 text-blue-800",
+  TikTok: "bg-gray-100 text-gray-700",
 };
 
 const mockEvents: CalendarEvent[] = [
@@ -62,15 +62,15 @@ const mockEvents: CalendarEvent[] = [
 
 const platforms: Array<Platform | "All"> = ["All", "Instagram", "YouTube", "LinkedIn", "TikTok"];
 
-const filterButtonColors: Record<string, string> = {
-  All: "bg-gray-700 text-white border-gray-600",
-  Instagram: "bg-pink-500/20 text-pink-300 border-pink-500/40",
-  YouTube: "bg-red-500/20 text-red-300 border-red-500/40",
-  LinkedIn: "bg-blue-500/20 text-blue-300 border-blue-500/40",
-  TikTok: "bg-gray-400/20 text-gray-200 border-gray-500/40",
+const filterActiveColors: Record<string, string> = {
+  All: "bg-gray-900 text-white border-gray-900",
+  Instagram: "bg-pink-100 text-pink-700 border-pink-300",
+  YouTube: "bg-red-100 text-red-700 border-red-300",
+  LinkedIn: "bg-blue-100 text-blue-800 border-blue-300",
+  TikTok: "bg-gray-100 text-gray-700 border-gray-300",
 };
 
-const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const dayNames = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
 export default function CalendarPage() {
   const [currentDate, setCurrentDate] = useState(new Date(2026, 2, 19));
@@ -89,62 +89,57 @@ export default function CalendarPage() {
     d = addDays(d, 1);
   }
 
-  const getEventsForDay = (date: Date) => {
-    return mockEvents.filter((e) => {
-      const matches =
-        e.day === date.getDate() &&
-        e.month === date.getMonth() + 1 &&
-        e.year === date.getFullYear();
+  const getEventsForDay = (date: Date) =>
+    mockEvents.filter((e) => {
+      const matches = e.day === date.getDate() && e.month === date.getMonth() + 1 && e.year === date.getFullYear();
       if (!matches) return false;
       if (activeFilter === "All") return true;
       return e.platform === activeFilter;
     });
-  };
 
   return (
     <div className="p-8 space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-white">Content Calendar</h1>
-        <p className="text-gray-400 mt-1">Plan and visualize your content across all platforms.</p>
+        <h1 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "Arial, sans-serif" }}>Content Calendar</h1>
+        <p className="text-gray-500 mt-1 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>Planifica y visualiza tu contenido en todas las plataformas.</p>
       </div>
 
       {/* Controls */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        {/* Month navigation */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Button
             variant="outline"
             size="icon"
-            className="border-gray-700 text-gray-300 hover:bg-gray-800 h-9 w-9"
+            className="border-gray-200 text-gray-600 hover:bg-gray-100 h-8 w-8"
             onClick={() => setCurrentDate(subMonths(currentDate, 1))}
           >
             <ChevronLeft className="w-4 h-4" />
           </Button>
-          <h2 className="text-white font-semibold text-xl w-44 text-center">
+          <h2 className="text-gray-900 font-semibold text-lg w-44 text-center" style={{ fontFamily: "Arial, sans-serif" }}>
             {format(currentDate, "MMMM yyyy")}
           </h2>
           <Button
             variant="outline"
             size="icon"
-            className="border-gray-700 text-gray-300 hover:bg-gray-800 h-9 w-9"
+            className="border-gray-200 text-gray-600 hover:bg-gray-100 h-8 w-8"
             onClick={() => setCurrentDate(addMonths(currentDate, 1))}
           >
             <ChevronRight className="w-4 h-4" />
           </Button>
         </div>
 
-        {/* Platform filters */}
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-1.5 flex-wrap">
           {platforms.map((p) => (
             <button
               key={p}
               onClick={() => setActiveFilter(p)}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-all ${
+              className={`px-3 py-1.5 rounded-md text-sm font-medium border transition-all ${
                 activeFilter === p
-                  ? filterButtonColors[p]
-                  : "bg-transparent text-gray-500 border-gray-800 hover:border-gray-700 hover:text-gray-300"
+                  ? filterActiveColors[p]
+                  : "bg-white text-gray-500 border-gray-200 hover:border-gray-300 hover:text-gray-700"
               }`}
+              style={{ fontFamily: "Arial, sans-serif" }}
             >
               {p}
             </button>
@@ -153,11 +148,11 @@ export default function CalendarPage() {
       </div>
 
       {/* Calendar Grid */}
-      <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
         {/* Day headers */}
-        <div className="grid grid-cols-7 border-b border-gray-800">
+        <div className="grid grid-cols-7 border-b border-gray-200 bg-gray-50">
           {dayNames.map((name) => (
-            <div key={name} className="py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wide">
+            <div key={name} className="py-3 text-center text-xs font-medium text-gray-400 uppercase tracking-wide" style={{ fontFamily: "Arial, sans-serif" }}>
               {name}
             </div>
           ))}
@@ -173,38 +168,37 @@ export default function CalendarPage() {
             return (
               <div
                 key={idx}
-                className={`min-h-[120px] p-2 border-b border-r border-gray-800 last:border-r-0 ${
+                className={`min-h-[110px] p-2 border-b border-r border-gray-100 ${
                   idx % 7 === 6 ? "border-r-0" : ""
-                } ${!isCurrentMonth ? "opacity-30" : ""}`}
+                } ${!isCurrentMonth ? "bg-gray-50/60 opacity-50" : ""}`}
               >
-                {/* Day number */}
                 <div className="mb-1.5">
                   <span
-                    className={`text-sm font-medium w-7 h-7 flex items-center justify-center rounded-full ${
+                    className={`text-xs font-medium w-6 h-6 flex items-center justify-center rounded-full ${
                       isToday
-                        ? "bg-blue-500 text-white"
+                        ? "text-white"
                         : isCurrentMonth
-                        ? "text-gray-300"
-                        : "text-gray-600"
+                        ? "text-gray-700"
+                        : "text-gray-400"
                     }`}
+                    style={isToday ? { backgroundColor: "#1E3A8A", fontFamily: "Arial, sans-serif" } : { fontFamily: "Arial, sans-serif" }}
                   >
                     {format(day, "d")}
                   </span>
                 </div>
-
-                {/* Events */}
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   {events.slice(0, 3).map((event, ei) => (
                     <div
                       key={ei}
-                      className={`text-xs px-1.5 py-0.5 rounded truncate font-medium ${platformColors[event.platform]}`}
+                      className={`text-xs px-1.5 py-0.5 rounded truncate font-medium ${platformChipColors[event.platform]}`}
                       title={event.title}
+                      style={{ fontFamily: "Arial, sans-serif" }}
                     >
                       {event.title}
                     </div>
                   ))}
                   {events.length > 3 && (
-                    <div className="text-xs text-gray-500 px-1">+{events.length - 3} more</div>
+                    <div className="text-xs text-gray-400 px-1" style={{ fontFamily: "Arial, sans-serif" }}>+{events.length - 3} más</div>
                   )}
                 </div>
               </div>
@@ -214,12 +208,12 @@ export default function CalendarPage() {
       </div>
 
       {/* Legend */}
-      <div className="flex items-center gap-6 flex-wrap">
-        <span className="text-gray-500 text-sm">Platforms:</span>
+      <div className="flex items-center gap-5 flex-wrap">
+        <span className="text-gray-400 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>Plataformas:</span>
         {(["Instagram", "YouTube", "LinkedIn", "TikTok"] as Platform[]).map((p) => (
-          <div key={p} className="flex items-center gap-2">
-            <div className={`w-3 h-3 rounded-sm ${platformColors[p].split(" ")[0]}`} />
-            <span className="text-gray-400 text-sm">{p}</span>
+          <div key={p} className="flex items-center gap-1.5">
+            <div className={`w-2.5 h-2.5 rounded-sm ${platformChipColors[p].split(" ")[0]}`} />
+            <span className="text-gray-500 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>{p}</span>
           </div>
         ))}
       </div>

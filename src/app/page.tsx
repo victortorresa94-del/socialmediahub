@@ -54,13 +54,13 @@ const stats: StatCard[] = [
 const recentActivity = [
   {
     action: "Post published",
-    platform: "Instagram",
+    platform: "LinkedIn",
     time: "2 hours ago",
-    detail: "Behind the scenes Reel — 847 impressions",
+    detail: "Thought leadership article — 3.2K views",
   },
   {
     action: "Post scheduled",
-    platform: "Instagram",
+    platform: "LinkedIn",
     time: "4 hours ago",
     detail: "Product carousel for tomorrow at 10:00 AM",
   },
@@ -68,40 +68,38 @@ const recentActivity = [
     action: "Competitor update",
     platform: "Analytics",
     time: "6 hours ago",
-    detail: "Brand X gained 1,200 followers this week",
+    detail: "Competitor gained 1,200 followers this week",
   },
   {
     action: "Draft saved",
-    platform: "Instagram",
+    platform: "LinkedIn",
     time: "Yesterday",
-    detail: "New campaign teaser — Story format",
+    detail: "New campaign teaser — Article format",
   },
   {
     action: "Post published",
     platform: "LinkedIn",
     time: "Yesterday",
-    detail: "Thought leadership article — 3.2K views",
+    detail: "Behind the scenes content — 847 impressions",
   },
 ];
 
 const upcomingPosts = [
-  { date: "Today, 6:00 PM", caption: "Weekend vibes content drop", platform: "Instagram", type: "Reel" },
-  { date: "Tomorrow, 10:00 AM", caption: "Product showcase carousel series", platform: "Instagram", type: "Carousel" },
-  { date: "Mar 21, 9:00 AM", caption: "LinkedIn thought leadership piece", platform: "LinkedIn", type: "Post" },
-  { date: "Mar 22, 4:00 PM", caption: "Behind-the-scenes Story pack", platform: "Instagram", type: "Story" },
+  { date: "Today, 6:00 PM", caption: "Weekend vibes content drop", platform: "LinkedIn", type: "Post" },
+  { date: "Tomorrow, 10:00 AM", caption: "Product showcase carousel series", platform: "LinkedIn", type: "Carousel" },
+  { date: "Mar 21, 9:00 AM", caption: "LinkedIn thought leadership piece", platform: "LinkedIn", type: "Article" },
+  { date: "Mar 22, 4:00 PM", caption: "Behind-the-scenes content pack", platform: "LinkedIn", type: "Post" },
 ];
 
-const platformColors: Record<string, string> = {
-  Instagram: "text-pink-400 bg-pink-400/10",
-  LinkedIn: "text-blue-400 bg-blue-400/10",
-  Analytics: "text-purple-400 bg-purple-400/10",
+const platformBadge: Record<string, string> = {
+  LinkedIn: "text-blue-700 bg-blue-50 border border-blue-200",
+  Analytics: "text-purple-700 bg-purple-50 border border-purple-200",
 };
 
-const typeColors: Record<string, string> = {
-  Reel: "bg-pink-500/20 text-pink-300 border-pink-500/30",
-  Carousel: "bg-orange-500/20 text-orange-300 border-orange-500/30",
-  Story: "bg-purple-500/20 text-purple-300 border-purple-500/30",
-  Post: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+const typeBadge: Record<string, string> = {
+  Post: "bg-blue-50 text-blue-700 border border-blue-200",
+  Carousel: "bg-orange-50 text-orange-700 border border-orange-200",
+  Article: "bg-green-50 text-green-700 border border-green-200",
 };
 
 export default function DashboardPage() {
@@ -109,29 +107,29 @@ export default function DashboardPage() {
     <div className="p-8 space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-white">Dashboard</h1>
-        <p className="text-gray-400 mt-1">Welcome back — here&apos;s your marketing overview.</p>
+        <h1 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "Arial, sans-serif" }}>Dashboard</h1>
+        <p className="text-gray-500 mt-1 text-sm" style={{ fontFamily: "Arial, sans-serif" }}>Bienvenido — aquí tienes tu resumen de marketing.</p>
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
           const isUp = stat.changeType === "up";
           return (
             <div
               key={stat.title}
-              className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-gray-700 transition-colors"
+              className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-sm transition-shadow"
             >
               <div className="flex items-start justify-between mb-3">
-                <div className="p-2 rounded-lg bg-gray-800">
-                  <Icon className="w-5 h-5 text-blue-400" />
+                <div className="p-2 rounded-md bg-blue-50">
+                  <Icon className="w-4 h-4" style={{ color: "#1E3A8A" }} />
                 </div>
                 <span
-                  className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${
+                  className={`flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${
                     isUp
-                      ? "text-green-400 bg-green-400/10"
-                      : "text-red-400 bg-red-400/10"
+                      ? "text-green-700 bg-green-50 border border-green-200"
+                      : "text-red-600 bg-red-50 border border-red-200"
                   }`}
                 >
                   {isUp ? (
@@ -143,9 +141,9 @@ export default function DashboardPage() {
                 </span>
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">{stat.value}</p>
-                <p className="text-gray-400 text-sm mt-0.5">{stat.title}</p>
-                <p className="text-gray-600 text-xs mt-1">{stat.description}</p>
+                <p className="text-2xl font-bold text-gray-900" style={{ fontFamily: "Arial, sans-serif" }}>{stat.value}</p>
+                <p className="text-gray-500 text-sm mt-0.5" style={{ fontFamily: "Arial, sans-serif" }}>{stat.title}</p>
+                <p className="text-gray-400 text-xs mt-1" style={{ fontFamily: "Arial, sans-serif" }}>{stat.description}</p>
               </div>
             </div>
           );
@@ -155,21 +153,21 @@ export default function DashboardPage() {
       {/* Bottom grid */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Recent Activity */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-          <h2 className="text-white font-semibold text-lg mb-4">Recent Activity</h2>
+        <div className="bg-white border border-gray-200 rounded-lg p-6">
+          <h2 className="text-gray-900 font-semibold text-base mb-4" style={{ fontFamily: "Arial, sans-serif" }}>Actividad Reciente</h2>
           <div className="space-y-4">
             {recentActivity.map((item, i) => (
               <div key={i} className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-blue-500 shrink-0 mt-2" />
+                <div className="w-1.5 h-1.5 rounded-full shrink-0 mt-2" style={{ backgroundColor: "#1E3A8A" }} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-gray-200 text-sm font-medium">{item.action}</span>
-                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${platformColors[item.platform] || "text-gray-400 bg-gray-700"}`}>
+                    <span className="text-gray-800 text-sm font-medium" style={{ fontFamily: "Arial, sans-serif" }}>{item.action}</span>
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${platformBadge[item.platform] || "text-gray-500 bg-gray-100"}`}>
                       {item.platform}
                     </span>
                   </div>
-                  <p className="text-gray-400 text-xs mt-0.5">{item.detail}</p>
-                  <p className="text-gray-600 text-xs mt-0.5">{item.time}</p>
+                  <p className="text-gray-500 text-xs mt-0.5" style={{ fontFamily: "Arial, sans-serif" }}>{item.detail}</p>
+                  <p className="text-gray-400 text-xs mt-0.5" style={{ fontFamily: "Arial, sans-serif" }}>{item.time}</p>
                 </div>
               </div>
             ))}
@@ -177,22 +175,22 @@ export default function DashboardPage() {
         </div>
 
         {/* Upcoming Posts */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
-          <h2 className="text-white font-semibold text-lg mb-4">Upcoming Posts</h2>
-          <div className="space-y-3">
+        <div className="bg-white border border-gray-200 rounded-lg p-6">
+          <h2 className="text-gray-900 font-semibold text-base mb-4" style={{ fontFamily: "Arial, sans-serif" }}>Próximas Publicaciones</h2>
+          <div className="space-y-2.5">
             {upcomingPosts.map((post, i) => (
               <div
                 key={i}
-                className="flex items-center gap-3 p-3 rounded-lg bg-gray-800/60 hover:bg-gray-800 transition-colors"
+                className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors border border-gray-100"
               >
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-gray-700 flex items-center justify-center shrink-0">
-                  <span className="text-blue-400 text-xs font-bold">{post.platform.slice(0, 2).toUpperCase()}</span>
+                <div className="w-9 h-9 rounded-md flex items-center justify-center shrink-0" style={{ backgroundColor: "#EFF6FF" }}>
+                  <span className="text-xs font-bold" style={{ color: "#1E3A8A", fontFamily: "Arial, sans-serif" }}>LI</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-gray-200 text-sm font-medium truncate">{post.caption}</p>
-                  <p className="text-gray-500 text-xs mt-0.5">{post.date}</p>
+                  <p className="text-gray-800 text-sm font-medium truncate" style={{ fontFamily: "Arial, sans-serif" }}>{post.caption}</p>
+                  <p className="text-gray-400 text-xs mt-0.5" style={{ fontFamily: "Arial, sans-serif" }}>{post.date}</p>
                 </div>
-                <span className={`text-xs px-2 py-0.5 rounded-full border font-medium shrink-0 ${typeColors[post.type]}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-full font-medium shrink-0 ${typeBadge[post.type] || "bg-gray-100 text-gray-600 border border-gray-200"}`}>
                   {post.type}
                 </span>
               </div>
